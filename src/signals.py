@@ -1,4 +1,4 @@
-"""信号合成与 WAV 音频读写模块（v0.1）。"""
+"""信号合成与 WAV 音频读写模块（v0.1）"""
 
 import numpy as np
 from scipy.io import wavfile
@@ -20,13 +20,12 @@ def generate_noisy_audio(
         (t, clean, noisy): 时间轴数组、纯净信号、带噪信号。
     """
     n_samples = int(fs * duration)
-    # 离散时间轴 t[n] = n / fs
     t = np.arange(n_samples) / fs
 
-    # 纯净目标信号：440 Hz（标准音 A4）+ 880 Hz（高八度 A5）
+    # 纯净目标信号：440 Hz
     clean = 0.6 * np.sin(2 * np.pi * 440 * t) + 0.3 * np.sin(2 * np.pi * 880 * t)
 
-    # 干扰成分：2500 Hz 刺耳高频啸叫 + 微弱高斯白噪声
+    # 干扰成分：2500 Hz 
     rng = np.random.default_rng(seed)
     whine = 0.25 * np.sin(2 * np.pi * 2500 * t)
     white_noise = 0.05 * rng.normal(0.0, 1.0, size=n_samples)
