@@ -1,6 +1,7 @@
 """数字滤波器设计与应用模块（v0.2）"""
 
 import numpy as np
+from scipy.signal import butter, lfilter
 
 def design_fir_lowpass(
     cutoff: float,
@@ -25,3 +26,28 @@ def design_fir_lowpass(
 
     h = h / np.sum(h)
     return h
+
+
+def design_iir_butterworth(
+    cutoff: float,
+    fs: int,
+    order: int = 4,
+) -> tuple[np.ndarray, np.ndarray]:
+    if order < 1:
+        raise ValueError("order 必须是大于等于 1 的整数")
+    if not (0 < cutoff < fs / 2):
+        raise ValueError("cutoff 必须严格在 0 和 fs / 2 之间")
+
+    b, a = butter(order, cutoff, btype="low", fs=fs)
+    return b, a
+
+
+def apply_filter(
+    signal: np.ndarray,
+    b: np.ndarray,
+    a: np.ndarray | None = None,
+) -> np.ndarray:
+    if a is None:
+        a = np.array([1.0], dtype=np.float64)
+    return lfilter(b, a, signal)
+    
